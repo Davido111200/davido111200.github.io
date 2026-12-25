@@ -8,8 +8,8 @@
   <meta property="og:title" content="Latent-space AI safety, January 2025 to October 2026" />
   <meta property="og:description" content="What changed, what held up under evaluation, and what is still open, read from the peer-reviewed record. About 300 papers, each tagged by acceptance status." />
   <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1b1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141d27" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -30,7 +30,7 @@
       --accent-soft:var(--highlight); --accent-ink:var(--accent); --on-accent:var(--paper);
       --gold-soft:#fbf1d5; --gold-ink:#875700;
       --red-soft:#fbe3e3; --red-ink:#9b2c2c; --violet-soft:#ebe8f9; --violet-ink:#4f47a8;
-      --shadow:none; --radius:10px; --maxw:1184px; --topbar-h:74px;
+      --shadow:none; --radius:10px; --maxw:1148px; --topbar-h:74px;
       --sans:"DM Sans", Arial, sans-serif;
     }
     @media (prefers-reduced-motion: reduce){ *{transition-duration:.001ms!important; scroll-behavior:auto!important} }
@@ -45,16 +45,16 @@
     p{margin:0 0 16px; max-width:70ch}
 
     /* ===== Navigation ===== */
-    .topbar{position:sticky; top:0; z-index:10; height:var(--topbar-h); background:var(--surface); border-bottom:1px solid var(--border)}
+    .topbar{position:sticky; top:0; z-index:10; height:var(--topbar-h); background:var(--surface); border-top:3px solid var(--ink); border-bottom:1px solid var(--border)}
     .topbar-inner{max-width:var(--maxw); height:100%; margin:0 auto; padding:0 24px; display:flex; align-items:center; gap:16px}
-    .topbrand{display:flex; align-items:center; gap:10px; font:600 1.55rem/1 var(--serif); letter-spacing:-.028em; color:var(--text); white-space:nowrap}
+    .topbrand{display:flex; align-items:center; gap:10px; font:600 1.48rem/1 var(--serif); letter-spacing:-.028em; color:var(--text); white-space:nowrap}
     .topbrand:hover{text-decoration:none}
     .topnav{margin-left:auto; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
     .topnav::-webkit-scrollbar{display:none}
     .toplink{padding:.35rem .7rem; border-radius:8px; color:var(--muted); font-size:.93rem; white-space:nowrap}
     .toplink:hover{color:var(--text); background:var(--surface-2); text-decoration:none}
     .toplink[aria-current="page"]{color:var(--accent-ink); background:var(--accent-soft)}
-    .toggle{display:inline-flex; align-items:center; gap:6px; flex-shrink:0; padding:.3rem .7rem; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-size:.85rem; cursor:pointer}
+    .toggle{display:inline-flex; align-items:center; gap:6px; flex-shrink:0; padding:.3rem .7rem; border:1px solid var(--border); border-radius:4px; background:transparent; color:var(--muted); font:inherit; font-size:.85rem; cursor:pointer}
     .toggle:hover{color:var(--text); background:var(--surface-2)}
     .toggle svg{width:16px; height:16px}
 
@@ -177,7 +177,7 @@
 <body>
   <div class="topbar" role="navigation" aria-label="Site sections">
     <div class="topbar-inner">
-      <a class="topbrand" href="../../"><img src="../../assets/icons/favicon.svg" width="32" height="32" alt="">Van Dai Do</a>
+      <a class="topbrand" href="../../">Van Dai Do</a>
       <nav class="topnav">
         <a class="toplink" href="../../#about">About</a>
         <a class="toplink" href="../../#publications">Publications</a>

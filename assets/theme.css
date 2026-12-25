@@ -7,36 +7,43 @@
   src:url("fonts/newsreader-latin.woff2") format("woff2");
 }
 
+/* Shared colors and typography for the profile and long-form readings. */
 :root {
   color-scheme:light;
-  --paper:light-dark(#faf9f6,#1a1b1c);
-  --ink:light-dark(#1c1c1b,#faf6ee);
-  --body:light-dark(#414140,#d9d6cf);
-  --quiet:light-dark(#696965,#b5b1ab);
-  --rule:light-dark(#d9d7cf,#434343);
-  --fine:light-dark(#e5e3dc,#343537);
-  --orange:light-dark(#f35425,#ff784b);
-  --accent:light-dark(#b83911,#ff9067);
-  --highlight:light-dark(#fff0e6,#392a24);
+  --paper:#fff;
+  --ink:#172e48;
+  --body:#323e4d;
+  --quiet:#59697b;
+  --rule:#cdd6df;
+  --fine:#e4e9ef;
+  --accent:#205b8d;
+  --highlight:#edf4fa;
   --serif:Newsreader, Georgia, serif;
   --mono:ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --blue:light-dark(#4462b5,#8daadf);
-  --green:light-dark(#187663,#6bc6ad);
 }
-:root[data-theme="dark"] { color-scheme:dark }
-:root[data-theme="auto"] { color-scheme:light dark }
-
-/* Preserve contrast in older browsers without light-dark(). */
-@supports not (color:light-dark(black,white)) {
-  :root, :root[data-theme="auto"] {
-    color-scheme:light;
-    --paper:#faf9f6; --ink:#1c1c1b; --body:#414140; --quiet:#696965;
-    --rule:#d9d7cf; --fine:#e5e3dc; --orange:#f35425; --accent:#b83911;
-    --highlight:#fff0e6; --blue:#4462b5; --green:#187663;
-  }
+@media screen {
   :root[data-theme="dark"] {
-    --paper:#1a1b1c; --ink:#faf6ee; --body:#d9d6cf; --quiet:#b5b1ab;
-    --rule:#434343; --fine:#343537; --orange:#ff784b; --accent:#ff9067;
-    --highlight:#392a24; --blue:#8daadf; --green:#6bc6ad;
+    color-scheme:dark;
+    --paper:#141d27;
+    --ink:#eff4fa;
+    --body:#dbe4ed;
+    --quiet:#afbfce;
+    --rule:#3b4b5b;
+    --fine:#2b3948;
+    --accent:#99c8f2;
+    --highlight:#213648;
+  }
+}
+@media screen and (prefers-color-scheme:dark) {
+  :root[data-theme="auto"] {
+    color-scheme:dark;
+    --paper:#141d27;
+    --ink:#eff4fa;
+    --body:#dbe4ed;
+    --quiet:#afbfce;
+    --rule:#3b4b5b;
+    --fine:#2b3948;
+    --accent:#99c8f2;
+    --highlight:#213648;
   }
 }

@@ -8,8 +8,8 @@
   <meta property="og:title" content="Latent-space AI safety, January 2025 to October 2026" />
   <meta property="og:description" content="What changed, what held up under evaluation, and what is still open, read from the peer-reviewed record. About 300 papers, each tagged by acceptance status." />
   <meta property="og:type" content="article" />
-  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b1c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
@@ -19,35 +19,19 @@
     (function(){
       var d = document.documentElement, t = 'light';
       try { t = localStorage.getItem('theme-pref-vdd') || 'light'; } catch(e){}
-      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      if (t === 'light' || t === 'dark' || t === 'auto') d.setAttribute('data-theme', t);
     })();
   </script>
+  <link rel="stylesheet" href="../../assets/theme.css">
   <style>
-    /* ===== Design tokens (shared with the home page) ===== */
-    :root{
-      --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f0f2f5; --text:#14181f; --muted:#5d6675; --border:#e2e5ea;
-      --accent:#1d5bd8; --accent-soft:#e8eefc; --accent-ink:#1a4bb0; --on-accent:#ffffff;
+    :root {
+      --bg:var(--paper); --surface:var(--paper); --surface-2:var(--fine);
+      --text:var(--ink); --muted:var(--quiet); --border:var(--rule);
+      --accent-soft:var(--highlight); --accent-ink:var(--accent); --on-accent:var(--paper);
       --gold-soft:#fbf1d5; --gold-ink:#875700;
       --red-soft:#fbe3e3; --red-ink:#9b2c2c; --violet-soft:#ebe8f9; --violet-ink:#4f47a8;
-      --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
-      --radius:14px; --maxw:1120px; --topbar-h:56px;
-      --sans:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color-scheme:light;
-    }
-    @media (prefers-color-scheme: dark){
-      :root:not([data-theme="light"]){
-        --bg:#0e1116; --surface:#161a21; --surface-2:#1e232c; --text:#e6e8ec; --muted:#9aa3b0; --border:#272d38;
-        --accent:#7eaaff; --accent-soft:rgba(126,170,255,.14); --accent-ink:#a8c5ff; --on-accent:#0b1220;
-        --gold-soft:rgba(245,196,81,.14); --gold-ink:#f2c45a; --red-soft:rgba(240,128,128,.14); --red-ink:#f29090;
-        --violet-soft:rgba(160,150,240,.16); --violet-ink:#b8b4f0; --shadow:none; color-scheme:dark;
-      }
-    }
-    :root[data-theme="dark"]{
-      --bg:#0e1116; --surface:#161a21; --surface-2:#1e232c; --text:#e6e8ec; --muted:#9aa3b0; --border:#272d38;
-      --accent:#7eaaff; --accent-soft:rgba(126,170,255,.14); --accent-ink:#a8c5ff; --on-accent:#0b1220;
-      --gold-soft:rgba(245,196,81,.14); --gold-ink:#f2c45a; --red-soft:rgba(240,128,128,.14); --red-ink:#f29090;
-      --violet-soft:rgba(160,150,240,.16); --violet-ink:#b8b4f0; --shadow:none; color-scheme:dark;
+      --shadow:none; --radius:10px; --maxw:1184px; --topbar-h:74px;
+      --sans:"DM Sans", Arial, sans-serif;
     }
     @media (prefers-reduced-motion: reduce){ *{transition-duration:.001ms!important; scroll-behavior:auto!important} }
 
@@ -60,10 +44,10 @@
     :where(a,button,summary):focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
     p{margin:0 0 16px; max-width:70ch}
 
-    /* ===== Top bar (same as the home page) ===== */
+    /* ===== Navigation ===== */
     .topbar{position:sticky; top:0; z-index:10; height:var(--topbar-h); background:var(--surface); border-bottom:1px solid var(--border)}
     .topbar-inner{max-width:var(--maxw); height:100%; margin:0 auto; padding:0 24px; display:flex; align-items:center; gap:16px}
-    .topbrand{font-weight:700; color:var(--text); white-space:nowrap}
+    .topbrand{display:flex; align-items:center; gap:10px; font:600 1.55rem/1 var(--serif); letter-spacing:-.028em; color:var(--text); white-space:nowrap}
     .topbrand:hover{text-decoration:none}
     .topnav{margin-left:auto; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
     .topnav::-webkit-scrollbar{display:none}
@@ -78,7 +62,7 @@
     .wrap{max-width:var(--maxw); margin:0 auto; padding:28px 24px 48px}
     .page{display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start}
     @media (min-width:1000px){ .page{grid-template-columns:220px minmax(0,1fr)} }
-    main{min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 44px 44px}
+    main{min-width:0; padding:20px 24px 44px; overflow-wrap:anywhere}
     .rail{display:none}
     @media (min-width:1000px){
       .rail{display:block; position:sticky; top:calc(var(--topbar-h) + 28px); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 16px}
@@ -95,7 +79,7 @@
     /* ===== Header ===== */
     header.hero{padding-top:4px}
     .eyebrow{font:600 .72rem/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 14px}
-    h1{font-size:clamp(28px, 4.2vw, 40px); line-height:1.15; letter-spacing:-.01em; margin:0 0 14px; text-wrap:balance; max-width:22ch}
+    h1{font:500 clamp(36px, 4.5vw, 56px)/1.06 var(--serif); letter-spacing:-.035em; margin:0 0 14px; text-wrap:balance; max-width:22ch}
     .dek{font-size:1.15rem; line-height:1.5; color:var(--muted); margin:0 0 18px; max-width:36em; text-wrap:balance}
     .byline{font-size:.93rem; color:var(--muted); margin:0}
     .byline b{color:var(--text); font-weight:600}
@@ -104,7 +88,7 @@
 
     /* ===== Sections ===== */
     section{padding-top:44px; scroll-margin-top:calc(var(--topbar-h) + 16px)}
-    h2{font-size:1.45rem; line-height:1.25; margin:0 0 14px; display:flex; align-items:flex-start; gap:10px; text-wrap:balance}
+    h2{font:500 1.98rem/1.16 var(--serif); letter-spacing:-.02em; margin:0 0 14px; display:flex; align-items:flex-start; gap:10px; text-wrap:balance}
     h2::before{content:""; flex:0 0 4px; width:4px; height:1.1em; margin-top:.15em; border-radius:2px; background:var(--accent)}
     h3{font-size:1.12rem; line-height:1.3; margin:26px 0 8px}
     .lede{font-size:1.08rem; line-height:1.5; max-width:62ch}
@@ -113,7 +97,7 @@
     ul.plain li{margin-bottom:8px}
     .kicker{font:600 .72rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
 
-    /* Status chips, in the home page's venue-tag style */
+    /* Publication status */
     .tag{display:inline-block; font:600 .68rem/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; padding:.28rem .45rem .22rem; border-radius:6px; vertical-align:1px; white-space:nowrap}
     .ok{color:var(--accent-ink); background:var(--accent-soft)}
     .ws{color:var(--gold-ink); background:var(--gold-soft)}
@@ -193,7 +177,7 @@
 <body>
   <div class="topbar" role="navigation" aria-label="Site sections">
     <div class="topbar-inner">
-      <a class="topbrand" href="../../">Van Dai Do</a>
+      <a class="topbrand" href="../../"><img src="../../assets/icons/favicon.svg" width="32" height="32" alt="">Van Dai Do</a>
       <nav class="topnav">
         <a class="toplink" href="../../#about">About</a>
         <a class="toplink" href="../../#publications">Publications</a>
@@ -910,7 +894,7 @@
       try { mode = localStorage.getItem(KEY) || 'light'; } catch(e){}
       if (!MODES.includes(mode)) mode = 'light';
       const apply = (m) => {
-        if (m === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m);
+        root.setAttribute('data-theme', m);
         label.textContent = m.charAt(0).toUpperCase() + m.slice(1);
       };
       apply(mode);

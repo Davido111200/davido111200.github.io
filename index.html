@@ -51,7 +51,7 @@
 
   <header class="masthead">
     <div class="wrap bar">
-      <a href="#about" class="brand">Van Dai Do</a>
+      <a href="#about" class="brand" aria-label="Van Dai Do, home">VDD<span>.</span></a>
       <button class="menu icon-button" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false" hidden>
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
       </button>
@@ -70,28 +70,52 @@
       </button>
     </div>
   </header>
-  <main class="wrap">
-    <section id="about" class="intro" aria-labelledby="name" tabindex="-1">
+  <main class="wrap layout" id="about" tabindex="-1">
+    <section class="profile" aria-labelledby="name">
       <div class="portrait">
         <img src="assets/profile.jpg" width="1440" height="960" alt="Van Dai Do">
       </div>
       <div class="bio">
         <h1 id="name">Van Dai Do</h1>
         <p class="role">DUPRF Research Fellow</p>
-        <p class="affiliation"><a href="https://www.deakin.edu.au/a2i2" target="_blank" rel="noopener">Applied Artificial Intelligence Initiative (A²I²)</a>, Deakin University, Australia</p>
-        <p class="summary">I study how episodic memory, reinforcement learning and activation steering can make large language models safer and more efficient. I also develop methods for time series forecasting with foundation models.</p>
-        <div class="actions">
-          <a href="assets/cv.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Curriculum vitae</a>
-          <a href="mailto:v.do@deakin.edu.au"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
-          <a href="https://scholar.google.com/citations?user=FS9C_qgAAAAJ" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
-          <a href="https://github.com/Davido111200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-          <a href="https://linkedin.com/in/vandaido" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
-        </div>
+        <p class="affiliation"><a href="https://www.deakin.edu.au/a2i2" target="_blank" rel="noopener">Applied Artificial Intelligence Initiative (A²I²)</a><br>Deakin University, Australia</p>
+      </div>
+      <div class="actions">
+        <a class="cv" href="assets/cv.pdf" target="_blank" rel="noopener">Curriculum vitae<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <a href="mailto:v.do@deakin.edu.au"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>v.do@deakin.edu.au</span></a>
+        <a href="https://scholar.google.com/citations?user=FS9C_qgAAAAJ" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg><span>Google Scholar</span></a>
+        <a href="https://github.com/Davido111200" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+        <a href="https://linkedin.com/in/vandaido" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg><span>LinkedIn</span></a>
       </div>
     </section>
 
-    <div class="overview">
-      <section id="news" aria-labelledby="news-title">
+    <div class="content">
+      <section id="areas" aria-labelledby="areas-title">
+        <h2 id="areas-title">Research</h2>
+        <p class="summary">I study how episodic memory, reinforcement learning and activation steering can make large language models safer and more efficient. I also develop methods for time series forecasting with foundation models.</p>
+        <div class="areas">
+          <a href="#publications" data-topic="models">
+            <img src="assets/network.svg" width="240" height="112" alt="">
+            <span>Language models and agents</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <small>Memory, activation steering and safety</small>
+          </a>
+          <a href="#publications" data-topic="rl">
+            <img src="assets/trajectory.svg" width="240" height="112" alt="">
+            <span>Reinforcement learning</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <small>Sample efficiency and alignment</small>
+          </a>
+          <a href="#publications" data-topic="time">
+            <img src="assets/forecast.svg" width="240" height="112" alt="">
+            <span>Time series forecasting</span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            <small>Foundation models and error correction</small>
+          </a>
+        </div>
+      </section>
+
+      <section id="news" class="block" aria-labelledby="news-title">
         <div class="section-heading">
           <h2 id="news-title">News</h2>
           <button id="newsToggle" class="text-link" aria-controls="newsList" aria-expanded="false" hidden>
@@ -122,221 +146,202 @@
           <li><time datetime="2023-08">Aug 2023</time><div>I began my PhD at Deakin University’s Applied Artificial Intelligence Initiative (A²I²) with a full HDR scholarship.</div></li>
         </ul>
       </section>
-      <section id="areas" aria-labelledby="areas-title">
-        <h2 id="areas-title">Research areas</h2>
-        <div class="areas">
-          <a href="#publications" data-topic="models">
-            <span>Language models and agents<small>Memory, activation steering and safety</small></span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="#publications" data-topic="rl">
-            <span>Reinforcement learning<small>Sample efficiency and alignment</small></span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="#publications" data-topic="time">
-            <span>Time series forecasting<small>Foundation models and error correction</small></span>
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
+
+      <section id="publications" class="block" aria-labelledby="pubs-title">
+        <div class="section-heading">
+          <h2 id="pubs-title">Publications</h2>
+          <div class="filters" role="group" aria-label="Filter publications by research area" hidden>
+            <button data-topic="all" aria-pressed="true">All</button>
+            <button data-topic="models" aria-pressed="false">Language models and agents</button>
+            <button data-topic="rl" aria-pressed="false">Reinforcement learning</button>
+            <button data-topic="time" aria-pressed="false">Time series</button>
+          </div>
+        </div>
+        <span class="sr-only" id="results" aria-live="polite"></span>
+        <!-- Keep papers in descending order. Space-separated topics match the filters above. -->
+        <div class="entries" id="papers">
+          <article class="entry" id="rast" data-topics="models">
+            <div class="venue secondary">AAMAS Findings</div>
+            <div>
+              <h3>Steering Frozen Vision-Language Models with Retrieved Action Labels</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Minh Hoang Nguyen, Huu Hiep Nguyen, Hung Le</p>
+            </div>
+            <time datetime="2027">2027</time>
+          </article>
+          <article class="entry" id="steercast" data-topics="time">
+            <div class="venue">NeurIPS</div>
+            <div>
+              <h3>SteerCast: Retrieval-Based Latent Steering for Decoder-Only Time Series Forecasting</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Minh Hoang Nguyen, Hung Le</p>
+              <div class="resources"><a href="https://neurips.cc/virtual/2026/loc/sydney/poster/154457" target="_blank" rel="noopener">Paper<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a> <a href="https://github.com/Davido111200/SteerCast" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="causalplan" data-topics="models">
+            <div class="venue">TMLR</div>
+            <div>
+              <h3>CausalPlan: Empowering Efficient LLM Multi-Agent Coordination Through Causality-Driven Planning</h3>
+              <p class="authors">Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Dung Nguyen, Thin Nguyen, Hung Le</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="debate" data-topics="models">
+            <div class="venue">EMNLP (Oral)</div>
+            <div>
+              <h3>Creative Generation via Multi-Agent Debate: Does Debate Suppress Diversity?</h3>
+              <p class="authors">Tien Anh Nguyen, Khanh-Binh Nguyen, <span class="me">Van Dai Do</span>, Svetha Venkatesh, Hung Le</p>
+              <div class="resources"><a href="https://arxiv.org/abs/2609.00683" target="_blank" rel="noopener">arXiv<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="space" data-topics="models rl">
+            <div class="venue">ACL</div>
+            <div>
+              <h3>SPaCe: Unlocking Sample-Efficient Large Language Models Training With Self-Pace Curriculum Learning</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Manh Nguyen, Svetha Venkatesh, Hung Le</p>
+              <div class="resources"><a href="https://arxiv.org/abs/2508.05015" target="_blank" rel="noopener">PDF<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="error-correction" data-topics="time">
+            <div class="venue">ICML</div>
+            <div>
+              <h3>Reviving Error Correction in Modern Deep Time-Series Forecasting</h3>
+              <p class="authors">Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Dung Nguyen, Kien Do, Hung Le</p>
+              <div class="resources"><a href="https://icml.cc/virtual/2026/poster/63134" target="_blank" rel="noopener">OpenReview<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="dsem" data-topics="models">
+            <div class="venue">ACL</div>
+            <div>
+              <h3>Dynamic Steering With Episodic Memory For Large Language Models</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Svetha Venkatesh, Hung Le</p>
+              <div class="resources"><a href="https://aclanthology.org/2025.findings-acl.706/" target="_blank" rel="noopener">PDF<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a> <a href="https://github.com/Davido111200/DSEM" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2025">2025</time>
+          </article>
+          <article class="entry" id="episodic-control" data-topics="models rl">
+            <div class="venue">EMNLP</div>
+            <div>
+              <h3>Sample Efficient Alignment Learning With Episodic Control</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Ahmed Kirmani, Lu Zhang, Hung Le</p>
+            </div>
+            <time datetime="2025">2025</time>
+          </article>
+          <article class="entry" id="reasoning" data-topics="models rl">
+            <div class="venue">TMLR</div>
+            <div>
+              <h3>Reasoning Under 1 Billion: Memory-Augmented Reinforcement Learning for Large Language Models</h3>
+              <p class="authors">Hung Le, <span class="me">Van Dai Do</span>, Dung Nguyen, Svetha Venkatesh</p>
+            </div>
+            <time datetime="2025">2025</time>
+          </article>
+          <article class="entry" id="molecular-dynamics" data-topics="time">
+            <div class="venue">ICDM</div>
+            <div>
+              <h3>Accelerating Long-Term Molecular Dynamics with Physics-Informed Time-Series Forecasting</h3>
+              <p class="authors">Hung Le, Sherif Abbas, Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Dung Nguyen</p>
+            </div>
+            <time datetime="2025">2025</time>
+          </article>
+          <article class="entry" id="prompting" data-topics="models rl">
+            <div class="venue secondary">ECAI (Oral)</div>
+            <div>
+              <h3>Large Language Models Prompting With Episodic Memory</h3>
+              <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Svetha Venkatesh, Hung Le</p>
+              <div class="resources"><a href="https://github.com/Davido111200/Prompting_With_Episodic_Memory" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2024">2024</time>
+          </article>
+          <article class="entry" id="offloading" data-topics="rl">
+            <div class="venue secondary">IEEE TVT</div>
+            <div>
+              <h3>Deep RL for Multi-Hop Offloading in UAV-Assisted Edge Computing</h3>
+              <p class="authors">Nguyen Tien Hoa, <span class="me">Van Dai Do</span>, Le Hoang Lan, Nguyen Cong Luong, Duc Van Le, Dusit Niyato</p>
+              <div class="resources"><a href="https://ieeexplore.ieee.org/abstract/document/10174680" target="_blank" rel="noopener">Link<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <time datetime="2023">2023</time>
+          </article>
         </div>
       </section>
-    </div>
 
-    <section id="publications" class="block" aria-labelledby="pubs-title">
-      <div class="section-heading">
-        <h2 id="pubs-title">Publications</h2>
-        <div class="filters" role="group" aria-label="Filter publications by research area" hidden>
-          <button data-topic="all" aria-pressed="true">All</button>
-          <button data-topic="models" aria-pressed="false">Language models and agents</button>
-          <button data-topic="rl" aria-pressed="false">Reinforcement learning</button>
-          <button data-topic="time" aria-pressed="false">Time series</button>
+      <section id="talks" class="block" aria-labelledby="talks-title">
+        <h2 id="talks-title">Talks</h2>
+        <ul class="entries">
+          <li class="entry">
+            <div class="venue">Kingston AI</div>
+            <div>
+              <h3>Dynamic Steering With Episodic Memory For Large Language Models</h3>
+              <p class="authors">Invited talk</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </li>
+          <li class="entry">
+            <div class="venue">ACML</div>
+            <div>
+              <h3>Advances in Multi-Modal Time Series: From Forecasting to Reasoning</h3>
+              <p class="authors">Conference talk</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </li>
+          <li class="entry">
+            <div class="venue">PTIT</div>
+            <div>
+              <p class="authors">Invited talk</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </li>
+          <li class="entry">
+            <div class="venue">AAMAS</div>
+            <div>
+              <h3>Unlocking Exploration: Self-Motivated Agents Thrive on Memory-Driven Curiosity</h3>
+              <p class="authors">Conference talk</p>
+            </div>
+            <time datetime="2024">2024</time>
+          </li>
+        </ul>
+      </section>
+
+      <section id="grants" class="block" aria-labelledby="grants-title">
+        <h2 id="grants-title">Grants &amp; fellowships</h2>
+        <div class="entries" id="grantsList">
+          <article class="entry" id="openai">
+            <div class="venue">OpenAI</div>
+            <div>
+              <h3>ChatGPT for Academic Researchers</h3>
+              <p class="authors">Complimentary access to ChatGPT Plus for research · <a href="https://openai.com/index/expanding-chatgpt-for-academic-researchers/" target="_blank" rel="noopener">Program details</a></p>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="duprf">
+            <div class="venue">Deakin University</div>
+            <div>
+              <h3>Deakin University Postdoctoral Research Fellowship 2027</h3>
+              <p class="authors">Towards sample-efficient memory for collaborative language agents (2027-2029)</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="lambda">
+            <div class="venue">Lambda</div>
+            <div>
+              <h3>Lambda Research Grant Program</h3>
+              <p class="authors">GPU cloud compute credits for AI research · US$1,000 (≈ A$1,440)</p>
+            </div>
+            <time datetime="2026">2026</time>
+          </article>
+          <article class="entry" id="hdr">
+            <div class="venue">Deakin</div>
+            <div>
+              <h3>Higher Degree by Research (HDR) Scholarship</h3>
+              <p class="authors">Full PhD scholarship · Tuition fees A$159,200 + stipend A$33,500/yr × 3 years · Total A$259,700</p>
+            </div>
+            <time datetime="2023">2023–2026</time>
+          </article>
         </div>
-      </div>
-      <span class="sr-only" id="results" aria-live="polite"></span>
-      <!-- Keep papers in descending order. Space-separated topics match the filters above. -->
-      <div class="entries" id="papers">
-        <article class="entry" id="rast" data-topics="models">
-          <div class="venue secondary">AAMAS Findings</div>
-          <div>
-            <h3>Steering Frozen Vision-Language Models with Retrieved Action Labels</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Minh Hoang Nguyen, Huu Hiep Nguyen, Hung Le</p>
-          </div>
-          <time datetime="2027">2027</time>
-        </article>
-        <article class="entry" id="steercast" data-topics="time">
-          <div class="venue">NeurIPS</div>
-          <div>
-            <h3>SteerCast: Retrieval-Based Latent Steering for Decoder-Only Time Series Forecasting</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Minh Hoang Nguyen, Hung Le</p>
-            <div class="resources"><a href="https://neurips.cc/virtual/2026/loc/sydney/poster/154457" target="_blank" rel="noopener">Paper<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a> <a href="https://github.com/Davido111200/SteerCast" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="causalplan" data-topics="models">
-          <div class="venue">TMLR</div>
-          <div>
-            <h3>CausalPlan: Empowering Efficient LLM Multi-Agent Coordination Through Causality-Driven Planning</h3>
-            <p class="authors">Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Dung Nguyen, Thin Nguyen, Hung Le</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="debate" data-topics="models">
-          <div class="venue">EMNLP (Oral)</div>
-          <div>
-            <h3>Creative Generation via Multi-Agent Debate: Does Debate Suppress Diversity?</h3>
-            <p class="authors">Tien Anh Nguyen, Khanh-Binh Nguyen, <span class="me">Van Dai Do</span>, Svetha Venkatesh, Hung Le</p>
-            <div class="resources"><a href="https://arxiv.org/abs/2609.00683" target="_blank" rel="noopener">arXiv<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="space" data-topics="models rl">
-          <div class="venue">ACL</div>
-          <div>
-            <h3>SPaCe: Unlocking Sample-Efficient Large Language Models Training With Self-Pace Curriculum Learning</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Manh Nguyen, Svetha Venkatesh, Hung Le</p>
-            <div class="resources"><a href="https://arxiv.org/abs/2508.05015" target="_blank" rel="noopener">PDF<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="error-correction" data-topics="time">
-          <div class="venue">ICML</div>
-          <div>
-            <h3>Reviving Error Correction in Modern Deep Time-Series Forecasting</h3>
-            <p class="authors">Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Dung Nguyen, Kien Do, Hung Le</p>
-            <div class="resources"><a href="https://icml.cc/virtual/2026/poster/63134" target="_blank" rel="noopener">OpenReview<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="dsem" data-topics="models">
-          <div class="venue">ACL</div>
-          <div>
-            <h3>Dynamic Steering With Episodic Memory For Large Language Models</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Svetha Venkatesh, Hung Le</p>
-            <div class="resources"><a href="https://aclanthology.org/2025.findings-acl.706/" target="_blank" rel="noopener">PDF<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a> <a href="https://github.com/Davido111200/DSEM" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2025">2025</time>
-        </article>
-        <article class="entry" id="episodic-control" data-topics="models rl">
-          <div class="venue">EMNLP</div>
-          <div>
-            <h3>Sample Efficient Alignment Learning With Episodic Control</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Ahmed Kirmani, Lu Zhang, Hung Le</p>
-          </div>
-          <time datetime="2025">2025</time>
-        </article>
-        <article class="entry" id="reasoning" data-topics="models rl">
-          <div class="venue">TMLR</div>
-          <div>
-            <h3>Reasoning Under 1 Billion: Memory-Augmented Reinforcement Learning for Large Language Models</h3>
-            <p class="authors">Hung Le, <span class="me">Van Dai Do</span>, Dung Nguyen, Svetha Venkatesh</p>
-          </div>
-          <time datetime="2025">2025</time>
-        </article>
-        <article class="entry" id="molecular-dynamics" data-topics="time">
-          <div class="venue">ICDM</div>
-          <div>
-            <h3>Accelerating Long-Term Molecular Dynamics with Physics-Informed Time-Series Forecasting</h3>
-            <p class="authors">Hung Le, Sherif Abbas, Minh Hoang Nguyen, <span class="me">Van Dai Do</span>, Huu Hiep Nguyen, Dung Nguyen</p>
-          </div>
-          <time datetime="2025">2025</time>
-        </article>
-        <article class="entry" id="prompting" data-topics="models rl">
-          <div class="venue secondary">ECAI (Oral)</div>
-          <div>
-            <h3>Large Language Models Prompting With Episodic Memory</h3>
-            <p class="authors"><span class="me">Van Dai Do</span>, Quan Tran, Svetha Venkatesh, Hung Le</p>
-            <div class="resources"><a href="https://github.com/Davido111200/Prompting_With_Episodic_Memory" target="_blank" rel="noopener">Code<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2024">2024</time>
-        </article>
-        <article class="entry" id="offloading" data-topics="rl">
-          <div class="venue secondary">IEEE TVT</div>
-          <div>
-            <h3>Deep RL for Multi-Hop Offloading in UAV-Assisted Edge Computing</h3>
-            <p class="authors">Nguyen Tien Hoa, <span class="me">Van Dai Do</span>, Le Hoang Lan, Nguyen Cong Luong, Duc Van Le, Dusit Niyato</p>
-            <div class="resources"><a href="https://ieeexplore.ieee.org/abstract/document/10174680" target="_blank" rel="noopener">Link<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-          </div>
-          <time datetime="2023">2023</time>
-        </article>
-      </div>
-    </section>
+      </section>
 
-    <section id="talks" class="block" aria-labelledby="talks-title">
-      <h2 id="talks-title">Talks</h2>
-      <ul class="entries">
-        <li class="entry">
-          <div class="venue">Kingston AI</div>
-          <div>
-            <h3>Dynamic Steering With Episodic Memory For Large Language Models</h3>
-            <p class="authors">Invited talk</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </li>
-        <li class="entry">
-          <div class="venue">ACML</div>
-          <div>
-            <h3>Advances in Multi-Modal Time Series: From Forecasting to Reasoning</h3>
-            <p class="authors">Conference talk</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </li>
-        <li class="entry">
-          <div class="venue">PTIT</div>
-          <div>
-            <p class="authors">Invited talk</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </li>
-        <li class="entry">
-          <div class="venue">AAMAS</div>
-          <div>
-            <h3>Unlocking Exploration: Self-Motivated Agents Thrive on Memory-Driven Curiosity</h3>
-            <p class="authors">Conference talk</p>
-          </div>
-          <time datetime="2024">2024</time>
-        </li>
-      </ul>
-    </section>
-
-    <section id="grants" class="block" aria-labelledby="grants-title">
-      <h2 id="grants-title">Grants &amp; fellowships</h2>
-      <div class="entries" id="grantsList">
-        <article class="entry" id="openai">
-          <div class="venue">OpenAI</div>
-          <div>
-            <h3>ChatGPT for Academic Researchers</h3>
-            <p class="authors">Complimentary access to ChatGPT Plus for research · <a href="https://openai.com/index/expanding-chatgpt-for-academic-researchers/" target="_blank" rel="noopener">Program details</a></p>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="duprf">
-          <div class="venue">Deakin University</div>
-          <div>
-            <h3>Deakin University Postdoctoral Research Fellowship 2027</h3>
-            <p class="authors">Towards sample-efficient memory for collaborative language agents (2027-2029)</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="lambda">
-          <div class="venue">Lambda</div>
-          <div>
-            <h3>Lambda Research Grant Program</h3>
-            <p class="authors">GPU cloud compute credits for AI research · US$1,000 (≈ A$1,440)</p>
-          </div>
-          <time datetime="2026">2026</time>
-        </article>
-        <article class="entry" id="hdr">
-          <div class="venue">Deakin</div>
-          <div>
-            <h3>Higher Degree by Research (HDR) Scholarship</h3>
-            <p class="authors">Full PhD scholarship · Tuition fees A$159,200 + stipend A$33,500/yr × 3 years · Total A$259,700</p>
-          </div>
-          <time datetime="2023">2023–2026</time>
-        </article>
-      </div>
-    </section>
-
-    <div class="more-work">
-      <section id="readings" aria-labelledby="readings-title">
+      <section id="readings" class="block" aria-labelledby="readings-title">
         <h2 id="readings-title">Readings</h2>
         <a href="readings/latent-space-ai-safety-2025-2026/" class="reading">
           <span class="reading-meta">Literature review <time datetime="2026-10">Oct 2026</time></span>
@@ -344,7 +349,7 @@
           <p>I review about 300 papers on activation steering, attacks and defenses, monitoring, reasoning, agents and vision-language models.</p>
         </a>
       </section>
-      <section id="service" aria-labelledby="service-title">
+      <section id="service" class="block" aria-labelledby="service-title">
         <h2 id="service-title">Professional service</h2>
         <ul class="roles">
           <li>Reviewer for ICLR, AAAI and TMLR <time datetime="2026">2026–</time></li>
@@ -353,31 +358,31 @@
           <li>Reviewer for ACL Rolling Review <time datetime="2025">2025–</time></li>
         </ul>
       </section>
+
+      <footer>
+        <div class="end">
+          <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <div class="email">
+              <a href="mailto:v.do@deakin.edu.au">v.do@deakin.edu.au</a>
+              <button class="icon-button" id="copyBtn" aria-label="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+            </div>
+            <span id="copyLabel" role="status"></span>
+            <a href="tel:+61412242886">+61 412 242 886</a>
+          </section>
+          <section id="analytics" aria-label="Visitor map">
+            <div id="visitorsMap">
+              <script id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=v4u8uN8OXhQBYTRvevZRYD3LtxaVx_pAZ4OguzT0k58&amp;cl=ffffff&amp;w=a"></script>
+            </div>
+          </section>
+        </div>
+        <div class="colophon">
+          <span>© <span id="year"></span> Van Dai Do</span>
+          <a href="#about" class="text-link">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </footer>
     </div>
   </main>
-
-  <footer class="wrap">
-    <div class="end">
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <div class="email">
-          <a href="mailto:v.do@deakin.edu.au">v.do@deakin.edu.au</a>
-          <button class="icon-button" id="copyBtn" aria-label="Copy email address" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-        </div>
-        <span id="copyLabel" role="status"></span>
-        <a href="tel:+61412242886">+61 412 242 886</a>
-      </section>
-      <section id="analytics" aria-label="Visitor map">
-        <div id="visitorsMap">
-          <script id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=v4u8uN8OXhQBYTRvevZRYD3LtxaVx_pAZ4OguzT0k58&amp;cl=ffffff&amp;w=a"></script>
-        </div>
-      </section>
-    </div>
-    <div class="colophon">
-      <span>© <span id="year"></span> Van Dai Do</span>
-      <a href="#about" class="text-link">Back to top<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-  </footer>
 
   <!-- Structured data -->
   <script type="application/ld+json">

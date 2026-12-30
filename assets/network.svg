@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none">
+  <style>
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#222f4d; --grid:#364972; --edge:#6484cf; --path:#96b5ff; --outline:#89a9fa; --unit:#263758; --focus:#b0ccff; }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".8" fill="var(--grid,#cbd9ff)"/>
+    </pattern>
+    <circle id="unit" r="4" fill="var(--unit,#fff)" stroke="var(--outline,#577be0)" stroke-width="1.5"/>
+    <g id="layers">
+      <use href="#unit" y="16"/><use href="#unit" y="36"/><use href="#unit" y="56"/>
+      <use href="#unit" y="76"/><use href="#unit" y="96"/>
+    </g>
+  </defs>
+  <path fill="var(--bg,#edf2ff)" d="M0 0h240v112H0z"/>
+  <path fill="url(#grid)" d="M0 0h240v112H0z"/>
+  <g stroke="var(--edge,#6384dc)" stroke-width=".8" opacity=".52">
+    <path id="input" d="M36 31 92 16M36 31 92 36M36 31 92 56M36 31 92 76M36 31 92 96
+      M36 56 92 16M36 56 92 36M36 56 92 56M36 56 92 76M36 56 92 96
+      M36 81 92 16M36 81 92 36M36 81 92 56M36 81 92 76M36 81 92 96"/>
+    <use href="#input" transform="translate(240) scale(-1 1)"/>
+    <path d="M92 16 148 16M92 16 148 36M92 16 148 56M92 16 148 76M92 16 148 96
+      M92 36 148 16M92 36 148 36M92 36 148 56M92 36 148 76M92 36 148 96
+      M92 56 148 16M92 56 148 36M92 56 148 56M92 56 148 76M92 56 148 96
+      M92 76 148 16M92 76 148 36M92 76 148 56M92 76 148 76M92 76 148 96
+      M92 96 148 16M92 96 148 36M92 96 148 56M92 96 148 76M92 96 148 96"/>
+  </g>
+  <path stroke="var(--path,#315ce1)" stroke-width="1.8" d="M36 56 92 36 148 76 204 56M36 56 92 96 148 36 204 56"/>
+  <use href="#layers" x="92"/><use href="#layers" x="148"/>
+  <use href="#unit" x="36" y="31"/><use href="#unit" x="36" y="81"/>
+  <use href="#unit" x="204" y="31"/><use href="#unit" x="204" y="81"/>
+  <g fill="var(--focus,#2452e0)" stroke="var(--bg,#edf2ff)" stroke-width="2">
+    <circle cx="36" cy="56" r="6"/><circle cx="92" cy="36" r="6"/>
+    <circle cx="92" cy="96" r="6"/><circle cx="148" cy="76" r="6"/>
+    <circle cx="148" cy="36" r="6"/><circle cx="204" cy="56" r="6"/>
+  </g>
+</svg>

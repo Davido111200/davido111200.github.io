@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none">
+  <style>
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#163a38; --line:#34756c; --path:#7ce0c3; --unit:#163a38; --goal:#83f0cf; }
+    }
+  </style>
+  <path fill="var(--bg,#e4f5f0)" d="M0 0h240v112H0z"/>
+  <g stroke="var(--line,#83c9b7)" stroke-width=".85">
+    <path d="M-4 11C46 40 85-31 99 8S68 61 93 96Q100 110 88 120"/>
+    <path d="M-4 22C43 52 79-19 90 11S51 59 83 100Q90 111 76 120"/>
+    <path d="M-4 34C40 60 72-5 80 17S38 62 73 106L77 118"/>
+    <path d="M-4 45C33 69 60 13 68 24S22 61 63 120"/>
+    <path d="M-4 57C36 78 59 23 42 55Q27 80 50 120"/>
+    <path d="M-4 69C36 84 21 42 36 120M-4 80Q18 78 23 118M-4 91Q7 91 11 120"/>
+    <path d="M112-5C129 35 67 75 113 106S184 81 220 88Q235 90 244 84"/>
+    <path d="M123-5C135 29 85 63 111 91S180 67 221 78Q236 81 244 73"/>
+    <path d="M136-5C134 26 98 56 116 78S166 65 194 65S231 78 244 61"/>
+    <path d="M151-5C142 24 111 48 123 67S162 59 188 55S230 69 244 46"/>
+    <path d="M169-5C144 18 126 41 131 55S168 44 189 45S225 58 244 28"/>
+    <path d="M245 3C233 13 230 36 213 39S192 28 163 43S136 36 157 14S204 5 210-6"/>
+    <path d="M199 20C180 15 144 45 156 26S181 6 199 9S222 6 222 15S216 34 199 20Z"/>
+    <path d="M154 118C199 101 213 93 245 99M190 118Q216 106 245 109"/>
+  </g>
+  <path d="M34 87C44 38 92 26 112 56S163 91 184 28" stroke="var(--path,#077b66)" stroke-width="2.4" stroke-dasharray="4 5" stroke-linecap="round"/>
+  <g fill="var(--unit,#fff)" stroke="var(--path,#077b66)" stroke-width="2.4">
+    <circle cx="34" cy="87" r="5"/><circle cx="68" cy="42" r="3.5"/>
+    <circle cx="112" cy="56" r="3.5"/><circle cx="156" cy="72" r="3.5"/>
+  </g>
+  <circle cx="184" cy="28" r="15" fill="#11ad88" fill-opacity=".2"/>
+  <circle cx="184" cy="28" r="7.5" fill="var(--goal,#058267)" stroke="var(--unit,#fff)" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 112" fill="none">
+  <style>
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#402c29; --grid:#77503a; --trace:#ffae70; --range:#6f422d; --inner:#95512d; --unit:#402c29; }
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="20" height="20" y="6" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0H20" stroke="var(--grid,#ebc59f)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#ed8d45" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ed8d45" stop-opacity="0"/>
+    </linearGradient>
+    <path id="history" d="M-2 85 9 75 16 80 26 60 32 63 39 47 46 51 55 73 62 67 70 78 80 63 88 66 98 42 104 51 114 31 120 40 126 36 135 61 142 54 150 66"/>
+  </defs>
+  <path fill="var(--bg,#fff3e6)" d="M0 0h240v112H0z"/>
+  <path fill="url(#grid)" d="M0 0h240v112H0z"/>
+  <path fill="url(#area)" d="M-2 85 9 75 16 80 26 60 32 63 39 47 46 51 55 73 62 67 70 78 80 63 88 66 98 42 104 51 114 31 120 40 126 36 135 61 142 54 150 66V112H-2Z"/>
+  <path fill="var(--range,#ffdabb)" d="M150 66Q164 29 182 35T211 13T242 4V58Q225 40 211 61T182 77T150 66"/>
+  <path fill="var(--inner,#ffbd8e)" d="M150 66Q164 41 182 46T211 25T242 17V45Q225 28 211 49T182 66T150 66"/>
+  <g stroke="var(--trace,#cc591a)">
+    <use href="#history" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M150 0V112" stroke-dasharray="3 4" opacity=".55"/>
+    <path d="M150 66Q164 50 182 56T211 37T242 31" stroke-width="2.3" stroke-dasharray="4 5" stroke-linecap="round"/>
+    <circle cx="150" cy="66" r="4.5" fill="var(--unit,#fff)" stroke-width="2.3"/>
+  </g>
+</svg>
